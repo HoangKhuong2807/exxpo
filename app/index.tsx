@@ -10,13 +10,11 @@ export default function HomeScreen() {
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={[styles.hero, { backgroundColor: colors.surface, borderColor: colors.border, shadowColor: colors.shadow }]}>
         <Text style={[styles.title, { color: colors.text }]}>Welcome to Profile App</Text>
-        <Text style={[styles.subtitle, { color: colors.subtext }]}>
-          Manage your profile & theme with a clean multi-screen flow.
-        </Text>
+        <Text style={[styles.subtitle, { color: colors.subtext }]}>Manage your profile & theme with a clean multi-screen flow.</Text>
 
         <View style={styles.actions}>
           <Button title="Go to Profile" onPress={() => router.push("/profile")} />
-          <Button title="Settings" onPress={() => router.push("/settings")} style={{ marginTop: 10 }} />
+          <Button title="Settings" onPress={() => router.push("/settings")} style={{ marginTop: 10, backgroundColor: 'transparent', borderWidth: 1 }} />
         </View>
       </View>
     </View>

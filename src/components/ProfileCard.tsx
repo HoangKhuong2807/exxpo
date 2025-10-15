@@ -19,14 +19,14 @@ export default function ProfileCard({
       <Text style={[styles.bio, { color: colors.subtext }]}>{bio}</Text>
 
       <View style={styles.row}>
-        <View style={[styles.pill, { backgroundColor: colors.inputBg, borderColor: colors.border }]}>
-          <Text style={{ color: colors.subtext }}>Posts 12</Text>
+        <View style={[styles.pill, { backgroundColor: colors.accent.purple, borderColor: colors.accent.purple }]}>
+          <Text style={{ color: '#fff' }}>Posts 12</Text>
         </View>
-        <View style={[styles.pill, { backgroundColor: colors.inputBg, borderColor: colors.border }]}>
-          <Text style={{ color: colors.subtext }}>Followers 340</Text>
+        <View style={[styles.pill, { backgroundColor: colors.accent.teal, borderColor: colors.accent.teal }]}>
+          <Text style={{ color: '#041217' }}>Followers 340</Text>
         </View>
-        <View style={[styles.pill, { backgroundColor: colors.inputBg, borderColor: colors.border }]}>
-          <Text style={{ color: colors.subtext }}>Following 180</Text>
+        <View style={[styles.pill, { backgroundColor: colors.accent.orange, borderColor: colors.accent.orange }]}>
+          <Text style={{ color: '#041217' }}>Following 180</Text>
         </View>
       </View>
     </View>

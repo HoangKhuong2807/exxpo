@@ -10,6 +10,12 @@ export const lightColors = {
   inputBg: "#FFFFFF",
   inputBorder: "#CBD5E1", // slate-300
   error: "#DC2626",
+  accent: {
+    pink: '#FF6B9A',
+    purple: '#8A6CFF',
+    teal: '#00D1C1',
+    orange: '#FF974A',
+  },
 };
 
 export const darkColors = {
@@ -24,4 +30,10 @@ export const darkColors = {
   inputBg: "#0F172A",
   inputBorder: "#334155",
   error: "#F87171",
+  accent: {
+    pink: '#FF6B9A',
+    purple: '#8A6CFF',
+    teal: '#00D1C1',
+    orange: '#FF974A',
+  },
 };
