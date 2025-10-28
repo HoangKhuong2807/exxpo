@@ -1,98 +1,236 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { useRouter } from "expo-router";
+import { useEffect, useMemo, useState } from "react";
+import {
+  ActivityIndicator,
+  FlatList,
+  RefreshControl,
+  SafeAreaView,
+  StyleSheet,
+  TextInput,
+  View,
+} from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { ProductCard } from "@/components/product-card";
+import { ThemedText } from "@/components/themed-text";
+import { ThemedView } from "@/components/themed-view";
+import { Colors } from "@/constants/theme";
+import { useCart } from "@/hooks/use-cart";
+import { useColorScheme } from "@/hooks/use-color-scheme";
+import { useProducts } from "@/hooks/use-products";
+import type { Product } from "@/types/product";
 
-export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+const PAGE_SIZE = 6;
+
+export default function ProductListScreen() {
+  const { products, isLoading, isRefreshing, error, refresh } = useProducts();
+  const { addItem, totalItems, totalPrice, getQuantity } = useCart();
+  const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const [isPaginating, setIsPaginating] = useState(false);
+  const router = useRouter();
+  const colorScheme = useColorScheme();
+
+  const placeholderColor = colorScheme === "dark" ? "#8d8d92" : "#9a9a9a";
+
+  const filteredProducts = useMemo(() => {
+    if (!query.trim()) {
+      return products;
+    }
+    const lowered = query.trim().toLowerCase();
+    return products.filter(
+      (item) =>
+        item.title.toLowerCase().includes(lowered) ||
+        item.category.toLowerCase().includes(lowered)
+    );
+  }, [products, query]);
+
+  const visibleProducts = useMemo(() => {
+    if (query.trim()) {
+      return filteredProducts;
+    }
+    return filteredProducts.slice(0, page * PAGE_SIZE);
+  }, [filteredProducts, query, page]);
+
+  const hasMore = visibleProducts.length < filteredProducts.length;
+
+  const handleLoadMore = () => {
+    if (query.trim()) {
+      return;
+    }
+    if (hasMore && !isLoading && !isRefreshing && !isPaginating) {
+      setIsPaginating(true);
+      setPage((prev) => prev + 1);
+    }
+  };
+
+  useEffect(() => {
+    setIsPaginating(false);
+  }, [visibleProducts.length]);
+
+  const handleQueryChange = (value: string) => {
+    setQuery(value);
+    setPage(1);
+  };
+
+  const renderItem = ({ item }: { item: Product }) => (
+    <ProductCard
+      product={item}
+      onPress={() =>
+        router.push({
+          pathname: "/product/[id]",
+          params: { id: String(item.id) },
+        })
+      }
+      onAddToCart={() => addItem(item)}
+      quantityInCart={getQuantity(item.id)}
+    />
+  );
+
+  const listHeader = (
+    <View>
+      <ThemedView style={styles.headerContainer}>
+        <View style={styles.headerRow}>
+          <ThemedText type="title">Discover Products</ThemedText>
+          <ThemedText type="defaultSemiBold">{`${totalItems} in cart`}</ThemedText>
+        </View>
+        <View style={styles.headerRow}>
+          <ThemedText lightColor="#6b6b6b" darkColor="#bbbbbb">
+            {`Running total $${totalPrice.toFixed(2)}`}
+          </ThemedText>
+        </View>
+        <View style={styles.searchContainer}>
+          <TextInput
+            placeholder="Search by name or category"
+            placeholderTextColor={placeholderColor}
+            value={query}
+            onChangeText={handleQueryChange}
+            style={[
+              styles.searchInput,
+              colorScheme === "dark" && styles.searchInputDark,
+            ]}
+            autoCorrect={false}
+            autoCapitalize="none"
+            returnKeyType="search"
+          />
+        </View>
+      </ThemedView>
+      {error ? (
+        <ThemedView
+          style={[
+            styles.errorContainer,
+            colorScheme === "dark" && styles.errorContainerDark,
+          ]}
+        >
+          <ThemedText style={styles.errorText} darkColor="#ffb4ab">
+            {error}
+          </ThemedText>
+          <ThemedText
+            onPress={refresh}
+            style={styles.retryText}
+            lightColor="#a30032"
+            darkColor="#ffb4ab"
+          >
+            Tap to retry
+          </ThemedText>
+        </ThemedView>
+      ) : null}
+    </View>
+  );
+
+  const listEmpty = (
+    <View style={styles.emptyState}>
+      {isLoading ? (
+        <ActivityIndicator
+          size="large"
+          color={Colors[colorScheme ?? "light"].tint}
         />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+      ) : (
+        <ThemedText>Nothing to show right now. Try another keyword.</ThemedText>
+      )}
+    </View>
+  );
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <FlatList
+        data={visibleProducts}
+        keyExtractor={(item) => String(item.id)}
+        renderItem={renderItem}
+        ListHeaderComponent={listHeader}
+        ListEmptyComponent={listEmpty}
+        ListFooterComponent={
+          hasMore && !query.trim() && isPaginating ? (
+            <View style={styles.footerLoading}>
+              <ActivityIndicator color={Colors[colorScheme ?? "light"].tint} />
+            </View>
+          ) : null
+        }
+        onEndReachedThreshold={0.25}
+        onEndReached={handleLoadMore}
+        refreshControl={
+          <RefreshControl refreshing={isRefreshing} onRefresh={refresh} />
+        }
+        contentContainerStyle={styles.listContent}
+      />
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  safeArea: {
+    flex: 1,
   },
-  stepContainer: {
-    gap: 8,
+  listContent: {
+    paddingBottom: 32,
+  },
+  headerContainer: {
+    paddingHorizontal: 16,
+    paddingTop: 24,
+    paddingBottom: 16,
+    gap: 12,
+  },
+  headerRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  searchContainer: {
+    marginTop: 4,
+  },
+  searchInput: {
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    backgroundColor: "#f0f0f0",
+    fontSize: 15,
+  },
+  searchInputDark: {
+    backgroundColor: "#2c2c2e",
+    color: "#f5f5f5",
+  },
+  errorContainer: {
+    marginHorizontal: 16,
     marginBottom: 8,
+    padding: 12,
+    borderRadius: 12,
+    backgroundColor: "#ffebe8",
+    gap: 6,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  errorContainerDark: {
+    backgroundColor: "#44292b",
+  },
+  errorText: {
+    color: "#c62828",
+  },
+  retryText: {
+    color: "#ad1457",
+  },
+  emptyState: {
+    padding: 48,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  footerLoading: {
+    paddingVertical: 24,
   },
 });
