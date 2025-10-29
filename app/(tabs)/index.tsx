@@ -1,13 +1,13 @@
 import { useRouter } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
 import {
-  ActivityIndicator,
-  FlatList,
-  RefreshControl,
-  SafeAreaView,
-  StyleSheet,
-  TextInput,
-  View,
+    ActivityIndicator,
+    FlatList,
+    RefreshControl,
+    SafeAreaView,
+    StyleSheet,
+    TextInput,
+    View,
 } from "react-native";
 
 import { ProductCard } from "@/components/product-card";
@@ -90,17 +90,21 @@ export default function ProductListScreen() {
     <View>
       <ThemedView style={styles.headerContainer}>
         <View style={styles.headerRow}>
-          <ThemedText type="title">Discover Products</ThemedText>
-          <ThemedText type="defaultSemiBold">{`${totalItems} in cart`}</ThemedText>
+          <ThemedText type="title">🛍️ Khám Phá Sản Phẩm</ThemedText>
+          <ThemedView style={[styles.cartBadge, { backgroundColor: Colors[colorScheme ?? "light"].tint }]}>
+            <ThemedText type="defaultSemiBold" lightColor="#fff" darkColor="#fff">
+              {`${totalItems} sản phẩm`}
+            </ThemedText>
+          </ThemedView>
         </View>
         <View style={styles.headerRow}>
-          <ThemedText lightColor="#6b6b6b" darkColor="#bbbbbb">
-            {`Running total $${totalPrice.toFixed(2)}`}
+          <ThemedText lightColor="#6b7280" darkColor="#9ca3af" style={styles.totalText}>
+            {`Tổng tiền: $${totalPrice.toFixed(2)}`}
           </ThemedText>
         </View>
         <View style={styles.searchContainer}>
           <TextInput
-            placeholder="Search by name or category"
+            placeholder="🔍 Tìm kiếm theo tên hoặc danh mục..."
             placeholderTextColor={placeholderColor}
             value={query}
             onChangeText={handleQueryChange}
@@ -121,16 +125,16 @@ export default function ProductListScreen() {
             colorScheme === "dark" && styles.errorContainerDark,
           ]}
         >
-          <ThemedText style={styles.errorText} darkColor="#ffb4ab">
-            {error}
+          <ThemedText style={styles.errorText} darkColor="#fca5a5">
+            ❌ {error}
           </ThemedText>
           <ThemedText
             onPress={refresh}
             style={styles.retryText}
-            lightColor="#a30032"
-            darkColor="#ffb4ab"
+            lightColor="#dc2626"
+            darkColor="#fca5a5"
           >
-            Tap to retry
+            🔄 Nhấn để thử lại
           </ThemedText>
         </ThemedView>
       ) : null}
@@ -145,7 +149,7 @@ export default function ProductListScreen() {
           color={Colors[colorScheme ?? "light"].tint}
         />
       ) : (
-        <ThemedText>Nothing to show right now. Try another keyword.</ThemedText>
+        <ThemedText>🔍 Không tìm thấy sản phẩm nào. Hãy thử từ khóa khác.</ThemedText>
       )}
     </View>
   );
@@ -184,53 +188,83 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   headerContainer: {
-    paddingHorizontal: 16,
-    paddingTop: 24,
-    paddingBottom: 16,
-    gap: 12,
+    paddingHorizontal: 20,
+    paddingTop: 32,
+    paddingBottom: 20,
+    gap: 16,
+    backgroundColor: 'transparent',
   },
   headerRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
   },
+  cartBadge: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+    elevation: 2,
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 4,
+  },
+  totalText: {
+    fontSize: 16,
+    fontWeight: '500',
+  },
   searchContainer: {
-    marginTop: 4,
+    marginTop: 8,
   },
   searchInput: {
-    borderRadius: 12,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    backgroundColor: "#f0f0f0",
-    fontSize: 15,
+    borderRadius: 16,
+    paddingVertical: 16,
+    paddingHorizontal: 20,
+    backgroundColor: "#f8fafc",
+    fontSize: 16,
+    borderWidth: 1,
+    borderColor: "#e5e7eb",
+    elevation: 1,
+    shadowColor: "#000",
+    shadowOpacity: 0.05,
+    shadowOffset: { width: 0, height: 1 },
+    shadowRadius: 2,
   },
   searchInputDark: {
-    backgroundColor: "#2c2c2e",
-    color: "#f5f5f5",
+    backgroundColor: "#1f2937",
+    color: "#f9fafb",
+    borderColor: "#374151",
   },
   errorContainer: {
-    marginHorizontal: 16,
-    marginBottom: 8,
-    padding: 12,
-    borderRadius: 12,
-    backgroundColor: "#ffebe8",
-    gap: 6,
+    marginHorizontal: 20,
+    marginBottom: 12,
+    padding: 16,
+    borderRadius: 16,
+    backgroundColor: "#fef2f2",
+    gap: 8,
+    borderWidth: 1,
+    borderColor: "#fecaca",
   },
   errorContainerDark: {
-    backgroundColor: "#44292b",
+    backgroundColor: "#7f1d1d",
+    borderColor: "#991b1b",
   },
   errorText: {
-    color: "#c62828",
+    color: "#dc2626",
+    fontSize: 15,
+    fontWeight: '500',
   },
   retryText: {
-    color: "#ad1457",
+    color: "#b91c1c",
+    fontSize: 14,
+    fontWeight: '600',
   },
   emptyState: {
-    padding: 48,
+    padding: 64,
     alignItems: "center",
     justifyContent: "center",
   },
   footerLoading: {
-    paddingVertical: 24,
+    paddingVertical: 32,
   },
 });

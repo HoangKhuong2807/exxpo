@@ -38,14 +38,14 @@ export default function CartScreen() {
 
     return (
       <ThemedView style={styles.header}>
-        <ThemedText type="title">Your Cart</ThemedText>
+        <ThemedText type="title">🛒 Giỏ Hàng Của Bạn</ThemedText>
         <Pressable accessibilityRole="button" onPress={clearCart}>
           <ThemedText
             lightColor={accent}
             darkColor={accent}
             type="defaultSemiBold"
           >
-            Clear cart
+            🗑️ Xóa tất cả
           </ThemedText>
         </Pressable>
       </ThemedView>
@@ -73,13 +73,13 @@ export default function CartScreen() {
         ListFooterComponent={
           isEmpty ? (
             <View style={styles.emptyState}>
-              <ThemedText type="title">Your cart is empty :</ThemedText>
+              <ThemedText type="title">🛒 Giỏ hàng trống</ThemedText>
               <ThemedText
                 style={styles.emptySubtitle}
-                lightColor="#6f6f6f"
-                darkColor="#c7c7c7"
+                lightColor="#6b7280"
+                darkColor="#9ca3af"
               >
-                Browse the catalogue to add your first item.
+                Hãy duyệt danh mục để thêm sản phẩm đầu tiên của bạn.
               </ThemedText>
               <Pressable
                 style={[styles.browseButton, { backgroundColor: accent }]}
@@ -90,7 +90,7 @@ export default function CartScreen() {
                   lightColor="#fff"
                   darkColor="#fff"
                 >
-                  Go shopping
+                  🛍️ Đi mua sắm
                 </ThemedText>
               </Pressable>
             </View>
@@ -112,34 +112,41 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   listContent: {
-    paddingBottom: 24,
+    paddingBottom: 32,
   },
   emptyListContent: {
     flexGrow: 1,
     justifyContent: "center",
-    paddingBottom: 24,
+    paddingBottom: 32,
   },
   header: {
-    paddingHorizontal: 16,
-    paddingTop: 24,
-    paddingBottom: 12,
+    paddingHorizontal: 20,
+    paddingTop: 32,
+    paddingBottom: 20,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
   },
   emptyState: {
     alignItems: "center",
-    gap: 12,
-    paddingHorizontal: 24,
+    gap: 20,
+    paddingHorizontal: 32,
     paddingTop: 120,
   },
   emptySubtitle: {
     textAlign: "center",
+    fontSize: 16,
+    lineHeight: 24,
   },
   browseButton: {
-    borderRadius: 999,
-    paddingHorizontal: 24,
-    paddingVertical: 12,
+    borderRadius: 25,
+    paddingHorizontal: 32,
+    paddingVertical: 16,
+    elevation: 3,
+    shadowColor: "#000",
+    shadowOpacity: 0.15,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 6,
   },
   assistBanner: {
     // removed

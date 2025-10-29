@@ -2,11 +2,11 @@ import { Image } from "expo-image";
 import { useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  View,
+    ActivityIndicator,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    View,
 } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
@@ -86,12 +86,12 @@ export default function ProductDetailScreen() {
     }
 
     return [
-      { label: "Category", value: product.category },
+      { label: "Danh mục", value: product.category },
       {
-        label: "Rating",
+        label: "Đánh giá",
         value: `⭐ ${product.rating.rate.toFixed(1)} (${product.rating.count})`,
       },
-      { label: "Product ID", value: `#${product.id}` },
+      { label: "Mã sản phẩm", value: `#${product.id}` },
     ];
   }, [product]);
 
@@ -107,7 +107,7 @@ export default function ProductDetailScreen() {
     return (
       <View style={styles.centered}>
         <ThemedText type="subtitle">
-          {error ?? "Product unavailable"}
+          ❌ {error ?? "Sản phẩm không khả dụng"}
         </ThemedText>
       </View>
     );
@@ -155,8 +155,8 @@ export default function ProductDetailScreen() {
         >
           <ThemedText type="defaultSemiBold" lightColor="#fff" darkColor="#fff">
             {quantityInCart > 0
-              ? `In Cart (${quantityInCart}) • Add One More`
-              : "Add to Cart"}
+              ? `🛒 Trong giỏ (${quantityInCart}) • Thêm 1 nữa`
+              : "🛒 Thêm vào giỏ"}
           </ThemedText>
         </Pressable>
       </ThemedView>
@@ -169,52 +169,69 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    padding: 24,
+    padding: 32,
   },
   container: {
     padding: 24,
   },
   card: {
-    gap: 16,
-    borderRadius: 24,
-    padding: 24,
-    elevation: 2,
+    gap: 24,
+    borderRadius: 28,
+    padding: 28,
+    elevation: 6,
     shadowColor: "#000",
-    shadowOpacity: 0.08,
-    shadowOffset: { width: 0, height: 4 },
-    shadowRadius: 12,
+    shadowOpacity: 0.12,
+    shadowOffset: { width: 0, height: 6 },
+    shadowRadius: 16,
+    borderWidth: 1,
+    borderColor: "#f1f5f9",
   },
   image: {
     width: "100%",
-    height: 240,
-    borderRadius: 16,
-    backgroundColor: "#f4f4f4",
+    height: 280,
+    borderRadius: 20,
+    backgroundColor: "#f8fafc",
   },
   title: {
     textAlign: "center",
+    fontSize: 24,
+    fontWeight: '700',
+    lineHeight: 32,
   },
   price: {
-    fontSize: 24,
+    fontSize: 28,
     textAlign: "center",
+    fontWeight: '800',
+    color: "#059669",
   },
   description: {
-    lineHeight: 22,
+    lineHeight: 26,
+    fontSize: 16,
+    textAlign: "center",
   },
   callouts: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 12,
+    gap: 16,
     justifyContent: "center",
   },
   calloutPill: {
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderRadius: 999,
-    gap: 4,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 25,
+    gap: 6,
+    backgroundColor: "#f8fafc",
+    borderWidth: 1,
+    borderColor: "#e5e7eb",
   },
   ctaButton: {
-    borderRadius: 999,
-    paddingVertical: 14,
+    borderRadius: 25,
+    paddingVertical: 18,
     alignItems: "center",
+    elevation: 3,
+    shadowColor: "#000",
+    shadowOpacity: 0.15,
+    shadowOffset: { width: 0, height: 3 },
+    shadowRadius: 6,
   },
 });

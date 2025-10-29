@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Assignment21",
-    "slug": "Assignment21",
+    "name": "Cửa Hàng Thông Minh",
+    "slug": "smart-store",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "assignment21",
+    "scheme": "smart-store",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {

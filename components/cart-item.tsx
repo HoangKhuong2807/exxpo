@@ -77,7 +77,7 @@ export function CartItem({
                 darkColor={accent}
                 style={styles.removeText}
               >
-                Remove
+                🗑️ Xóa
               </ThemedText>
             </Pressable>
           </View>
@@ -90,57 +90,69 @@ export function CartItem({
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
-    padding: 16,
-    marginHorizontal: 16,
-    marginVertical: 8,
-    borderRadius: 16,
-    gap: 16,
-    elevation: 2,
+    padding: 20,
+    marginHorizontal: 20,
+    marginVertical: 12,
+    borderRadius: 20,
+    gap: 20,
+    elevation: 4,
     shadowColor: "#000",
-    shadowOpacity: 0.08,
-    shadowOffset: { width: 0, height: 2 },
-    shadowRadius: 6,
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 3 },
+    shadowRadius: 8,
+    borderWidth: 1,
+    borderColor: "#f1f5f9",
   },
   image: {
-    width: 80,
-    height: 80,
-    borderRadius: 12,
-    backgroundColor: "#f4f4f4",
+    width: 90,
+    height: 90,
+    borderRadius: 16,
+    backgroundColor: "#f8fafc",
   },
   details: {
     flex: 1,
-    gap: 6,
+    gap: 8,
   },
   metaText: {
-    fontSize: 13,
+    fontSize: 14,
+    fontWeight: '500',
   },
   quantityRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginTop: 12,
+    marginTop: 16,
   },
   quantityControls: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
-    backgroundColor: "#f1f1f1",
-    borderRadius: 999,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    gap: 16,
+    backgroundColor: "#f8fafc",
+    borderRadius: 25,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderWidth: 1,
+    borderColor: "#e5e7eb",
   },
   quantityButton: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
+    backgroundColor: "#ffffff",
+    elevation: 1,
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 1 },
+    shadowRadius: 2,
   },
   priceColumn: {
     alignItems: "flex-end",
-    gap: 4,
+    gap: 8,
   },
   removeText: {
-    fontSize: 13,
+    fontSize: 14,
+    fontWeight: '600',
   },
 });

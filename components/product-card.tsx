@@ -84,8 +84,8 @@ function ProductCardComponent({
                 darkColor="#fff"
               >
                 {quantityInCart > 0
-                  ? `Add More (${quantityInCart})`
-                  : "Add to Cart"}
+                  ? `➕ Thêm (${quantityInCart})`
+                  : "🛒 Thêm vào giỏ"}
               </ThemedText>
             </Pressable>
 
@@ -105,7 +105,7 @@ function ProductCardComponent({
                 darkColor={accent}
                 type="defaultSemiBold"
               >
-                {favorite ? "♥" : "♡"}
+                {favorite ? "❤️" : "🤍"}
               </ThemedText>
             </Pressable>
           </View>
@@ -119,74 +119,97 @@ export const ProductCard = memo(ProductCardComponent);
 
 const styles = StyleSheet.create({
   wrapper: {
-    marginHorizontal: 16,
-    marginVertical: 8,
+    marginHorizontal: 20,
+    marginVertical: 12,
   },
   pressed: {
-    opacity: 0.9,
+    opacity: 0.95,
+    transform: [{ scale: 0.98 }],
   },
   card: {
-    borderRadius: 16,
-    padding: 16,
-    gap: 12,
-    elevation: 4,
+    borderRadius: 20,
+    padding: 20,
+    gap: 16,
+    elevation: 6,
     shadowColor: "#000",
-    shadowOpacity: 0.1,
-    shadowOffset: { width: 0, height: 2 },
-    shadowRadius: 8,
+    shadowOpacity: 0.12,
+    shadowOffset: { width: 0, height: 4 },
+    shadowRadius: 12,
+    borderWidth: 1,
+    borderColor: "#f1f5f9",
   },
   image: {
     width: "100%",
-    height: 160,
-    borderRadius: 12,
-    backgroundColor: "#f4f4f4",
+    height: 180,
+    borderRadius: 16,
+    backgroundColor: "#f8fafc",
   },
   infoRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-start",
-    gap: 12,
+    gap: 16,
   },
   title: {
     flex: 1,
+    fontSize: 18,
+    fontWeight: '600',
+    lineHeight: 24,
   },
   price: {
-    minWidth: 80,
+    minWidth: 90,
     textAlign: "right",
+    fontSize: 20,
+    fontWeight: '700',
+    color: "#059669",
   },
   description: {
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 20,
+    color: "#6b7280",
   },
   footerRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    marginTop: 4,
   },
   rating: {
-    fontSize: 12,
+    fontSize: 13,
+    fontWeight: '500',
+    color: "#f59e0b",
   },
   ctaButton: {
-    paddingHorizontal: 18,
-    paddingVertical: 10,
-    borderRadius: 999,
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    borderRadius: 25,
     alignItems: "center",
     justifyContent: "center",
+    elevation: 2,
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 4,
   },
   ctaPressed: {
-    opacity: 0.85,
+    opacity: 0.9,
+    transform: [{ scale: 0.95 }],
   },
   actionsRow: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    gap: 12,
   },
   favoriteButton: {
-    paddingHorizontal: 10,
-    paddingVertical: 8,
-    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: 12,
+    backgroundColor: "#f8fafc",
+    borderWidth: 1,
+    borderColor: "#e5e7eb",
   },
   favoritePressed: {
-    opacity: 0.85,
+    opacity: 0.8,
+    transform: [{ scale: 0.95 }],
   },
 });
